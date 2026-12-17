@@ -268,6 +268,25 @@ dialog.lb[open]{display:flex;flex-direction:column}
   .lb-prev{left:4px} .lb-next{right:4px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* ---- free tools: a band of its own, plus a highlighted nav link ---- */
+.bar nav a.nav-tools{color:var(--green);font-weight:700}
+.bar nav a.nav-tools::before{content:"";position:absolute;left:4px;right:4px;top:12px;bottom:12px;border:1px solid var(--brass);pointer-events:none}
+@media(max-width:639px){.bar-in{gap:2px}.bar nav a{padding-inline:7px;letter-spacing:.08em;font-size:11.5px}.bar nav a[aria-current]::after{left:7px;right:7px}.bar nav a.nav-tools::before{left:1px;right:1px}.brand svg{margin-right:2px}}
+@media(max-width:480px){.xs-hide{display:none}.bar nav a{padding-inline:5px;letter-spacing:.05em;font-size:11px}.bar nav a[aria-current]::after{left:5px;right:5px}}
+.tools-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line-lt);border-left:1px solid var(--line-lt)}
+.tools-grid li{min-width:0;border-right:1px solid var(--line-lt);border-bottom:1px solid var(--line-lt)}
+.tools-grid a{display:grid;gap:6px;height:100%;padding:18px 22px 20px;color:var(--paper);text-decoration:none;transition:background .15s}
+.tools-grid a:hover{background:rgba(241,233,216,.08)}
+.tools-grid b{font:500 clamp(16px,1.8vw,19px)/1.2 var(--display);letter-spacing:.04em;text-transform:uppercase}
+.tools-grid span{color:var(--soft);font-size:15px;line-height:1.4}
+.tools-grid small{font:500 11px/1 var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--brass-lite)}
+.tools-grid a:hover small{text-decoration:underline;text-underline-offset:3px}
+.tools-cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:28px}
+.tools-cta p{color:var(--soft);font-style:italic}
+.hero-tools{margin-top:18px;font-size:17px;color:var(--muted);text-wrap:balance}
+@media(max-width:820px){.tools-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.tools-grid{grid-template-columns:1fr}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -293,6 +312,7 @@ dialog.lb[open]{display:flex;flex-direction:column}
         <li><a href="#video">Watch</a></li>
         <li><a href="#shop">The Shop</a></li>
         <li><a href="#about">About</a></li>
+        <li><a class="nav-tools" href="#tools"><span class="xs-hide">Free </span>Tools</a></li>
       </ul>
     </nav>
     <a class="btn btn-sm bar-quote" href="#contact">Get a Quote</a>
@@ -312,6 +332,7 @@ dialog.lb[open]{display:flex;flex-direction:column}
           <p class="tagline">Custom Millwork &middot; Veteran Owned &middot; Colorado Springs, CO</p>
           <p class="hero-note">Every piece designed and built <span class="nb">in-house</span>.</p>
           <p class="cta-row"><a class="btn" href="#contact">Request a Quote</a><a class="btn btn-line" href="#video">Watch It Get Made</a></p>
+          <p class="hero-tools">Also free for makers: <a href="tools/morton-millworks-toolbox.html">CNC tools for your own shop</a>.</p>
         </div>
         <div class="plates" role="group" aria-label="Recent pieces"><figure><a href="images/vault-door-finished.jpg" data-lb="work" data-key="vault-door-finished" data-cap="The Book Vault Door" data-piece="The Book Vault Door" data-ask="A door or panel" data-entry><img src="images/t/vault-door-finished.jpg" srcset="images/h/vault-door-finished-480.jpg 480w, images/t/vault-door-finished.jpg 720w" sizes="(max-width: 899px) 40vw, 240px" width="720" height="1281" alt="Aged-steel finish vault door with ship&#x27;s wheel and hinges" fetchpriority="high"></a></figure><figure><a href="images/oz-book-box.jpg" data-lb="work" data-key="oz-book-box" data-cap="Engraved Keepsake Box" data-piece="Engraved Keepsake Box" data-ask="Carving or engraving" data-entry><img src="images/t/oz-book-box.jpg" srcset="images/h/oz-book-box-480.jpg 480w, images/t/oz-book-box.jpg 720w" sizes="(max-width: 899px) 48vw, 330px" width="720" height="616" alt="Engraved wood keepsake box with a Wonderful Wizard of Oz book-cover design" decoding="async"></a></figure><figure><a href="images/med-spa-sign.jpg" data-lb="work" data-key="med-spa-sign" data-cap="Business Signage" data-piece="Business Signage" data-ask="A sign" data-entry><img src="images/t/med-spa-sign.jpg" srcset="images/h/med-spa-sign-480.jpg 480w, images/t/med-spa-sign.jpg 720w" sizes="(max-width: 899px) 48vw, 330px" width="720" height="405" alt="Monumental Med Spa wood sign" decoding="async"></a></figure></div>
       </div>
@@ -361,6 +382,14 @@ dialog.lb[open]{display:flex;flex-direction:column}
         <p class="irons"><b>Also in the shop</b>A 1948 planer, a 1946 jointer, a 16-inch radial arm saw and a welder.</p>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="sec band-green on-dark" id="tools">
+  <div class="wrap">
+    <div class="sec-head"><h2 class="label">Free Tools</h2><p class="sec-title">CNC tools we built for our own shop, free for yours.</p><p class="lead">They run in your browser, nothing is uploaded, and each is a single file you can save and keep.</p></div>
+    <ul class="tools-grid"><li><a href="tools/bit-profile-lab.html"><b>Bit profile lab</b><span>Stack router bits, see the profile they leave, and get centerlines and depths. DXF and SVG out.</span><small>Open the tool &rarr;</small></a></li><li><a href="tools/vcarve-inlay-fit.html"><b>V-carve inlay fit</b><span>Pocket and plug numbers for a tight inlay, from your depth, kerf and glue gap.</span><small>Open the tool &rarr;</small></a></li><li><a href="tools/dovetail-joint-vectors.html"><b>Dovetail joint vectors</b><span>Matched tab and notch vectors for flat-table dovetail drawer boxes.</span><small>Open the tool &rarr;</small></a></li><li><a href="tools/shelf-layout-builder.html"><b>Shelf layout builder</b><span>Design a shelf unit, see it in 3D, nest the parts on your sheet, export DXF.</span><small>Open the tool &rarr;</small></a></li><li><a href="tools/gear-train-builder.html"><b>Gear train builder</b><span>Spoked gears for plywood. Build a train, watch it run, export each gear.</span><small>Open the tool &rarr;</small></a></li><li><a href="tools/twist-and-turning-designer.html"><b>Twist and turning designer</b><span>Model a turned profile with multi-start twists for your 4th axis. DXF or STL out.</span><small>Open the tool &rarr;</small></a></li></ul>
+    <div class="tools-cta"><a class="btn" href="tools/morton-millworks-toolbox.html">Open the CNC Toolbox</a><p>Made in the shop for real jobs. Use them, and tell us what to build next.</p></div>
   </div>
 </section>
 
@@ -427,7 +456,7 @@ dialog.lb[open]{display:flex;flex-direction:column}
 
 <footer class="foot on-dark">
   <div class="wrap"><small>&copy; <span id="yr">2026</span> Morton Millworks &middot; Colorado Springs, CO</small>
-    <span class="foot-links"><button class="linkbtn" id="site-share" type="button">Share this site</button><a href="#top">Back to top</a></span></div>
+    <span class="foot-links"><a href="tools/morton-millworks-toolbox.html">Free CNC tools</a><button class="linkbtn" id="site-share" type="button">Share this site</button><a href="#top">Back to top</a></span></div>
 </footer>
 
 <nav class="dock" id="dock" aria-label="Email or get a quote"><a class="btn btn-line" href="mailto:andrew@mortonmillworks.com">Email</a><a class="btn" href="#contact">Get a Quote</a></nav>

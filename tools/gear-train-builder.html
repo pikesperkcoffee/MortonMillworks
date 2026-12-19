@@ -132,7 +132,7 @@ table.t{border-collapse:collapse;width:100%;font-size:13.5px}table.t td,table.t 
 <div class="wm" aria-label="Morton Millworks"><b>MORTON</b><span>MILLWORKS</span></div>
 <div class="theme" id="theme" role="group" aria-label="Color theme"><button type="button" data-t="auto" title="Follow the system theme">Auto</button><button type="button" data-t="light">Light</button><button type="button" data-t="dark">Dark</button></div>
 <div class="rule"><i></i><svg viewBox="5 1 24 27" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="17" cy="5" r="2.3"/><path d="M17 7.3 8 26M17 7.3 26 26"/><path d="M10.5 16.5h13" stroke="var(--copper)" stroke-width="1.3"/></svg><i></i></div>
-<h1>Gear train builder <small class="ver">v0.2.0</small></h1>
+<h1>Gear train builder <small class="ver">v0.3.0</small></h1>
 <p>Set the tooth spacing and your bit, build a train of spoked spur gears, watch it run, and get the input to output result. Then take each gear as vectors.</p>
 </header>
 <div class="side"><section class="card controls" aria-label="Gear settings">
@@ -157,7 +157,7 @@ table.t{border-collapse:collapse;width:100%;font-size:13.5px}table.t td,table.t 
 <div class="main">
 <section class="card" aria-label="Gear train">
 <h2>Gear train</h2>
-<p class="hint" style="margin:0 0 8px">Gear 1 is the input. Each gear after it either meshes with the one before it, or sits on the same shaft (stacked, the way a compound wheel and pinion do). A meshed gear goes in the direction you set from the previous gear.</p>
+<p class="hint" style="margin:0 0 8px">Gear 1 is the input. Every other gear connects to an earlier gear by its number. Teeth mesh puts it beside that gear at the angle you set (or drag it in the picture below). Same shaft stacks it on that gear, the way a compound wheel and pinion do.</p>
 <div class="tw"><table class="gt" id="gt"></table></div>
 <div class="btns"><button type="button" id="addG" class="alt">Add gear</button></div>
 <p class="st" id="gmsg" role="status"></p>
@@ -175,8 +175,8 @@ table.t{border-collapse:collapse;width:100%;font-size:13.5px}table.t td,table.t 
 <div class="simbar"><button type="button" id="play">Pause</button><button type="button" id="rev" class="alt">Reverse</button><button type="button" id="rset" class="alt">Reset</button>
 <label for="spd">Speed <input id="spd" type="range" min="1" max="100" value="25" style="width:130px"></label>
 <label for="rpm">Input RPM <input id="rpm" type="number" step="any" min="0" style="width:90px;font-family:var(--font-mono);padding:5px 7px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink)"></label>
-<label><input type="checkbox" id="pc"> Pitch circles</label></div>
-<p class="hint">The animation speed only sets how fast the picture turns. The RPM readouts use the Input RPM you type. Where gears share a shaft they are stacked on different layers, so they can overlap in this view.</p>
+<label><input type="checkbox" id="pc"> Pitch circles</label><label><input type="checkbox" id="snap" checked> Snap drag to 15°</label></div>
+<p class="hint">Drag any gear that meshes (all but gear 1 and stacked gears) around the gear it connects to. It snaps to 15° steps, hold Alt to move it freely, and let go near another gear to mesh with that one instead. The animation speed only sets how fast the picture turns. The RPM readouts use the Input RPM you type. Where gears share a shaft they are stacked on different layers, so they can overlap in this view.</p>
 </section>
 <section class="card" aria-label="Results">
 <h2>Gear details</h2>
@@ -211,7 +211,7 @@ table.t{border-collapse:collapse;width:100%;font-size:13.5px}table.t td,table.t 
 <section class="card" aria-label="About" style="grid-column:1/-1">
 <h2>About this tool</h2>
 <p style="margin:0 0 8px;font-size:13.5px;color:var(--muted)">A free helper for planning spur gear trains cut from plywood: involute teeth, spoked wheels, a running preview and the ratio from input to output. It checks tooth gaps against your bit, contact ratio and tooth count, but it knows nothing about load, torque or wear, so cut a pair of test gears first and tune the backlash. Gears on one shaft are stacked, so plan spacers for them.</p>
-<p style="margin:0;font-size:13.5px;color:var(--muted)">Made by Morton Millworks, Custom Millwork, Veteran Owned, Colorado Springs, CO. Version 0.2.0. Free to use, change and share under the PolyForm Perimeter License 1.0.0, but not to sell or repackage as a competing product. Everything runs in your browser and nothing is uploaded.</p>
+<p style="margin:0;font-size:13.5px;color:var(--muted)">Made by Morton Millworks, Custom Millwork, Veteran Owned, Colorado Springs, CO. Version 0.3.0. Free to use, change and share under the PolyForm Perimeter License 1.0.0, but not to sell or repackage as a competing product. Everything runs in your browser and nothing you enter is uploaded (this site only counts page visits, with Cloudflare Web Analytics, which uses no cookies).</p>
 </section>
 <nav class="crumb end" aria-label="Back"><a href="morton-millworks-toolbox.html">&larr; All tools</a><a href="https://mortonmillworks.com/">Morton Millworks home</a></nav>
 <footer class="foot"><div><div class="wm2"><b>MORTON</b> MILLWORKS</div><div class="tg">Custom Millwork · Veteran Owned · Colorado Springs, CO</div></div><div class="tk" aria-hidden="true"><span><svg viewBox="0 0 14 14"><path d="M3.0 1v12M11.0 1v12" stroke-width="1"/></svg>1/16"</span><span><svg viewBox="0 0 14 14"><path d="M4.0 1v12M10.0 1v12" stroke-width="1"/></svg>1 mm</span><span><svg viewBox="0 0 14 14"><path d="M4.75 1v12M9.25 1v12" stroke-width="1"/></svg>1/32"</span><span><svg viewBox="0 0 14 14"><path d="M5.5 1v12M8.5 1v12" stroke-width="1"/></svg>.5 mm</span><span><svg viewBox="0 0 14 14"><path d="M7 1v12" stroke-width="2.2"/></svg>.010"</span><span><svg viewBox="0 0 14 14"><path d="M7 1v12" stroke-width="1"/></svg>.002"</span></div></footer>
@@ -224,7 +224,7 @@ var DEF={p:0.75,bl:0.012,bit:0.125,th:0.75,bore:0.25,hubw:0.25,rimw:0.3,spw:0.35
 var LEN=['p','bl','bit','th','bore','hubw','rimw','spw'];
 var unit='in',S={},G=[],Lk=[],NG=null;
 var COLS=['var(--accent)','var(--copper)','var(--cedar-line)','var(--walnut)','var(--ok)','var(--warn)','var(--muted)','var(--accent)'];
-function dg(){return [{n:20,link:0,dir:0,sp:0},{n:40,link:0,dir:0,sp:0},{n:18,link:1,dir:0,sp:0},{n:36,link:0,dir:90,sp:0}]}
+function dg(){return [{n:20,link:0,dir:0,sp:0,par:0},{n:40,link:0,dir:0,sp:0,par:0},{n:18,link:1,dir:0,sp:0,par:1},{n:36,link:0,dir:90,sp:0,par:2}]}
 function reset(){for(var k in DEF)S[k]=DEF[k];G=dg();Lk=[]}
 reset();
 function f(u){return unit==='mm'?u*25.4:u}
@@ -333,30 +333,32 @@ function okSp(c){return c===0||c===1||(c>=3&&c<=12)||(c>=103&&c<=112)||c===200||
 function stadium(d,w){var r=w/2,a=arc(d/2,0,r,-Math.PI/2,Math.PI/2),b=arc(-d/2,0,r,Math.PI/2,3*Math.PI/2);return a.concat(b)}
 function slotPoly(d,w){var sw=Math.max(w*0.3,S.bit+0.03),cs=d/2-w*0.75-sw/2;if(sw>w*0.5||cs<0.1)return null;return stadium(2*cs,sw)}
 /* ---------- train ---------- */
+function parOf(g,idx){var p=(g.par===undefined?idx-1:g.par);return Math.max(0,Math.min(idx-1,p|0))}
 function build(){
  var out=[],prev=null,warns=[],i,j;
  G.forEach(function(g,idx){
   var geo=geom(g.n),pos={x:0,y:0},lvl=0;
   if(idx>0){
+   prev=out[parOf(g,idx)];
    lvl=prev.lvl+(g.link===1?1:0);
    if(g.link===1)pos={x:prev.pos.x,y:prev.pos.y};
    else{var a=g.dir*Math.PI/180,d=prev.geo.R+geo.R;pos={x:prev.pos.x+d*Math.cos(a),y:prev.pos.y+d*Math.sin(a)}}
   }
   var wn=geo.bad?{w:[],c:[],r:[],n:0,lab:'-'}:windows(geo,g);
-  var o={i:idx,g:g,geo:geo,pos:pos,lvl:lvl,win:wn.w,circ:wn.c,ring:wn.r,lab:wn.lab,nsp:wn.n,why:wn.why,mesh:idx>0&&g.link===0,col:COLS[idx%COLS.length]};
+  var o={i:idx,par:idx>0?parOf(g,idx):-1,g:g,geo:geo,pos:pos,lvl:lvl,win:wn.w,circ:wn.c,ring:wn.r,lab:wn.lab,nsp:wn.n,why:wn.why,mesh:idx>0&&g.link===0,col:COLS[idx%COLS.length]};
   out.push(o);prev=o;
  });
  var pa=S.pa*Math.PI/180,rpm=S.rpm;
  out.forEach(function(o,idx){
   if(idx===0){o.rpm=rpm;return}
-  var p=out[idx-1];
+  var p=out[o.par];
   if(o.g.link===1){o.rpm=p.rpm}
   else{o.rpm=-p.rpm*p.geo.N/o.geo.N;
    var C=p.geo.R+o.geo.R,sinP=Math.sin(pa);
    var ez=(Math.sqrt(Math.max(0,p.geo.Ro*p.geo.Ro-p.geo.Rb*p.geo.Rb))+Math.sqrt(Math.max(0,o.geo.Ro*o.geo.Ro-o.geo.Rb*o.geo.Rb))-C*sinP)/(S.p*Math.cos(pa));
    o.ez=ez;
-   if(ez<1.2)warns.push('Gears '+(idx)+' and '+(idx+1)+': contact ratio is '+ez.toFixed(2)+'. Below about 1.2 the teeth can hand off roughly. Use more teeth or a finer tooth spacing.');
-   if(Math.sqrt(Math.max(0,p.geo.Ro*p.geo.Ro-p.geo.Rb*p.geo.Rb))>C*sinP+1e-9||Math.sqrt(Math.max(0,o.geo.Ro*o.geo.Ro-o.geo.Rb*o.geo.Rb))>C*sinP+1e-9)warns.push('Gears '+idx+' and '+(idx+1)+': the tooth tips may touch the other gear below its working surface. More teeth on the smaller gear fixes it.');
+   if(ez<1.2)warns.push('Gears '+(o.par+1)+' and '+(idx+1)+': contact ratio is '+ez.toFixed(2)+'. Below about 1.2 the teeth can hand off roughly. Use more teeth or a finer tooth spacing.');
+   if(Math.sqrt(Math.max(0,p.geo.Ro*p.geo.Ro-p.geo.Rb*p.geo.Rb))>C*sinP+1e-9||Math.sqrt(Math.max(0,o.geo.Ro*o.geo.Ro-o.geo.Rb*o.geo.Rb))>C*sinP+1e-9)warns.push('Gears '+(o.par+1)+' and '+(idx+1)+': the tooth tips may touch the other gear below its working surface. More teeth on the smaller gear fixes it.');
   }
  });
  out.forEach(function(o){
@@ -371,7 +373,7 @@ function build(){
  });
  for(i=0;i<out.length;i++)for(j=i+1;j<out.length;j++){
   var a1=out[i],b1=out[j];if(a1.lvl!==b1.lvl)continue;
-  if(j===i+1&&b1.mesh)continue;
+  if(b1.mesh&&b1.par===i)continue;
   var dd=Math.hypot(a1.pos.x-b1.pos.x,a1.pos.y-b1.pos.y);
   if(dd<a1.geo.Ro+b1.geo.Ro+0.02&&!(dd<1e-6))warns.push('Gears '+(i+1)+' and '+(j+1)+' are on the same layer and overlap. Change a direction angle.');
  }
@@ -386,14 +388,15 @@ function build(){
 /* ---------- drawing ---------- */
 function circD(x,y,r){return 'M'+r3(x+r)+' '+r3(y)+'A'+r3(r)+' '+r3(r)+' 0 1 0 '+r3(x-r)+' '+r3(y)+'A'+r3(r)+' '+r3(r)+' 0 1 0 '+r3(x+r)+' '+r3(y)+'Z'}
 function pathOf(pts){var s='M',i;for(i=0;i<pts.length;i++)s+=(i?'L':'')+r3(pts[i][0])+' '+r3(pts[i][1]);return s+'Z'}
+var DRAG=null,VP=null;
 var SIM={t:0,run:true,dir:1,last:0,raf:0};
 function angles(t){
  var th=[],i;
  for(i=0;i<NG.gears.length;i++){
   var o=NG.gears[i];
   if(i===0){th.push(t);continue}
-  if(o.g.link===1){th.push(th[i-1]);continue}
-  var p=NG.gears[i-1],ph=o.g.dir*Math.PI/180,u1=(ph-th[i-1])*p.geo.N/(2*Math.PI);
+  if(o.g.link===1){th.push(th[o.par]);continue}
+  var p=NG.gears[o.par],ph=o.g.dir*Math.PI/180,u1=(ph-th[o.par])*p.geo.N/(2*Math.PI);
   th.push(ph+Math.PI-(2*Math.PI/o.geo.N)*(0.5-u1));
  }
  return th;
@@ -402,14 +405,14 @@ function drawSim(){
  var gs=NG.gears,x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
  gs.forEach(function(o){x0=Math.min(x0,o.pos.x-o.geo.Ro);x1=Math.max(x1,o.pos.x+o.geo.Ro);y0=Math.min(y0,o.pos.y-o.geo.Ro);y1=Math.max(y1,o.pos.y+o.geo.Ro)});
  NG.links.forEach(function(l){[l.pa,l.pb].forEach(function(p){x0=Math.min(x0,p.x-l.w/2);x1=Math.max(x1,p.x+l.w/2);y0=Math.min(y0,p.y-l.w/2);y1=Math.max(y1,p.y+l.w/2)})});
- var mg=0.3,W=x1-x0+2*mg,H=y1-y0+2*mg,sv='<g transform="translate('+r3(-x0+mg)+' '+r3(y1+mg)+') scale(1 -1)">',lw=Math.max(0.012,W/600);
+  var mg=0.3,W=x1-x0+2*mg,H=y1-y0+2*mg;if(DRAG&&DRAG.vb){x0=DRAG.vb.x0;y1=DRAG.vb.y1;W=DRAG.vb.W;H=DRAG.vb.H}VP={x0:x0,y1:y1,mg:mg,W:W,H:H};var sv='<g transform="translate('+r3(-x0+mg)+' '+r3(y1+mg)+') scale(1 -1)">',lw=Math.max(0.012,W/600);
  var order=gs.slice().sort(function(a,b){return a.lvl-b.lvl});
  order.forEach(function(o){
   if(o.geo.bad)return;
   var d=pathOf(o.geo.pts),k;for(k=0;k<o.win.length;k++)d+=pathOf(o.win[k]);
   o.circ.forEach(function(c){d+=circD(c.x,c.y,c.r)});
   var br=S.bore/2;d+='M'+r3(br)+' 0A'+r3(br)+' '+r3(br)+' 0 1 0 '+r3(-br)+' 0A'+r3(br)+' '+r3(br)+' 0 1 0 '+r3(br)+' 0Z';
-  sv+='<g id="g'+o.i+'" transform="translate('+r3(o.pos.x)+' '+r3(o.pos.y)+')"><path d="'+d+'" fill="'+o.col+'" fill-opacity="'+(0.18+0.1*o.lvl)+'" fill-rule="evenodd" stroke="'+o.col+'" stroke-width="'+lw+'" stroke-linejoin="round"/>'+
+  sv+='<g id="g'+o.i+'"'+((o.i>0&&o.mesh)?' class="drg" style="cursor:'+(DRAG&&DRAG.i===o.i?'grabbing':'grab')+';touch-action:none"':'')+' transform="translate('+r3(o.pos.x)+' '+r3(o.pos.y)+')">'+((o.i>0&&o.mesh)?'<circle r="'+r3(o.geo.Ro)+'" fill="transparent" pointer-events="all"/>':'')+'<path d="'+d+'" fill="'+o.col+'" fill-opacity="'+(0.18+0.1*o.lvl)+'" fill-rule="evenodd" stroke="'+o.col+'" stroke-width="'+lw+'" stroke-linejoin="round"/>'+
    o.ring.map(function(r){return '<circle r="'+r3(r)+'" fill="none" stroke="'+o.col+'" stroke-width="'+lw*1.4+'"/>'}).join('')+'<circle class="pcirc" r="'+r3(o.geo.R)+'" fill="none" stroke="'+o.col+'" stroke-width="'+lw*0.7+'" stroke-dasharray="'+r3(lw*5)+' '+r3(lw*4)+'" hidden/>'+
    '<path d="M'+r3(-0.12)+' 0H0.12M0 '+r3(-0.12)+'V0.12" stroke="'+o.col+'" stroke-width="'+lw+'"/></g>';
  });
@@ -418,7 +421,7 @@ function drawSim(){
   dd+=circD(l.pa.x,l.pa.y,S.bore/2)+circD(l.pb.x,l.pb.y,S.bore/2);
   sv+='<path d="'+dd+'" fill="var(--copper)" fill-opacity="0.28" fill-rule="evenodd" stroke="var(--copper)" stroke-width="'+lw+'"/>'});
  sv+='</g>';
- gs.forEach(function(o){var fs=Math.max(0.22,W/45);sv+='<text x="'+r3(o.pos.x-x0+mg)+'" y="'+r3(y1+mg-o.pos.y+fs*0.35+0.0)+'" font-size="'+r3(fs)+'" text-anchor="middle" fill="var(--ink)" stroke="var(--bg)" stroke-width="'+r3(fs*0.18)+'" paint-order="stroke" style="font-family:var(--font-mono)">'+(o.i+1)+'</text>'});
+ gs.forEach(function(o){var fs=Math.max(0.22,W/45);sv+='<text pointer-events="none" x="'+r3(o.pos.x-x0+mg)+'" y="'+r3(y1+mg-o.pos.y+fs*0.35+0.0)+'" font-size="'+r3(fs)+'" text-anchor="middle" fill="var(--ink)" stroke="var(--bg)" stroke-width="'+r3(fs*0.18)+'" paint-order="stroke" style="font-family:var(--font-mono)">'+(o.i+1)+'</text>'});
  var el=$('sim');el.setAttribute('viewBox','0 0 '+r3(W)+' '+r3(H));el.innerHTML=sv;
  setPC();pose();
 }
@@ -447,12 +450,14 @@ function linksUI(){
  $('lt').innerHTML=Lk.length?h:'<tr><td style="color:var(--muted);border:0">No links. A link is a flat bar that spans two shafts, like the rods on a clockwork wall piece.</td></tr>';
  $('addL').disabled=G.length<2||Lk.length>=8}
 function rowsUI(){
- var h='<tr><th>Gear</th><th>Teeth</th><th>Connects</th><th>Direction</th><th>Spokes</th><th></th></tr>';
+ var h='<tr><th>Gear</th><th>Teeth</th><th>Connects to gear</th><th>How</th><th>Angle</th><th>Spokes</th><th></th></tr>';
  G.forEach(function(g,i){
+  var pr=i>0?parOf(g,i):0,po='',j;for(j=0;j<i;j++)po+='<option value="'+j+'"'+(j===pr?' selected':'')+'>'+(j+1)+'</option>';
   h+='<tr><td><span class="sw" style="background:'+COLS[i%COLS.length]+'"></span>'+(i+1)+'</td>'+
    '<td><input class="n" type="number" min="6" max="300" step="1" data-k="n" data-i="'+i+'" value="'+g.n+'" aria-label="Teeth on gear '+(i+1)+'"></td>'+
-   '<td>'+(i===0?'<span style="color:var(--muted)">Input</span>':'<select data-k="link" data-i="'+i+'" aria-label="How gear '+(i+1)+' connects"><option value="0"'+(g.link===0?' selected':'')+'>Meshes with previous</option><option value="1"'+(g.link===1?' selected':'')+'>Same shaft as previous</option></select>')+'</td>'+
-   '<td>'+((i>0&&g.link===0)?'<input class="n" type="number" min="0" max="359" step="1" data-k="dir" data-i="'+i+'" value="'+g.dir+'" aria-label="Direction of gear '+(i+1)+' from the previous gear, in degrees"> °':'<span style="color:var(--muted)">-</span>')+'</td>'+
+   '<td>'+(i===0?'<span style="color:var(--muted)">Input</span>':'<select data-k="par" data-i="'+i+'" aria-label="Gear '+(i+1)+' connects to gear">'+po+'</select>')+'</td>'+
+   '<td>'+(i===0?'<span style="color:var(--muted)">-</span>':'<select data-k="link" data-i="'+i+'" aria-label="How gear '+(i+1)+' connects"><option value="0"'+(g.link===0?' selected':'')+'>Teeth mesh</option><option value="1"'+(g.link===1?' selected':'')+'>Same shaft</option></select>')+'</td>'+
+   '<td>'+((i>0&&g.link===0)?'<input class="n" type="number" min="0" max="359" step="1" data-k="dir" data-i="'+i+'" value="'+g.dir+'" aria-label="Angle of gear '+(i+1)+' around gear '+(pr+1)+', in degrees"> °':'<span style="color:var(--muted)">-</span>')+'</td>'+
    '<td><select data-k="sp" data-i="'+i+'" aria-label="Wheel style of gear '+(i+1)+'">'+spOpts(g.sp)+'</select></td>'+
    '<td>'+(G.length>2||i>=1&&G.length>1?'<button type="button" data-rm="'+i+'" aria-label="Remove gear '+(i+1)+'">Remove</button>':'')+'</td></tr>';
  });
@@ -465,7 +470,7 @@ function detUI(){
  NG.gears.forEach(function(o){var gm=o.geo;
   h+='<tr><td><span class="sw" style="background:'+o.col+'"></span>'+(o.i+1)+'</td><td>'+o.g.n+'</td><td>'+(gm.bad?'-':fmt(2*gm.R))+'</td><td>'+(gm.bad?'-':fmt(2*gm.Ro))+'</td><td>'+(o.lvl+1)+'</td><td>'+(Math.round(o.rpm*100)/100)+'</td><td>'+o.lab+'</td></tr>'});
  $('det').innerHTML=h;
- var w=NG.warns;$('warn').innerHTML=w.length?w.map(function(t){return '<li class="w">'+t+'</li>'}).join(''):'<li style="color:var(--muted);list-style:none;margin-left:-18px">No warnings. Distances are measured between shaft centers: '+NG.gears.filter(function(o){return o.mesh}).map(function(o){return 'gear '+o.i+' to '+(o.i+1)+' '+fmt(NG.gears[o.i-1].geo.R+o.geo.R)+' '+u}).join(', ')+'.</li>';
+ var w=NG.warns;$('warn').innerHTML=w.length?w.map(function(t){return '<li class="w">'+t+'</li>'}).join(''):'<li style="color:var(--muted);list-style:none;margin-left:-18px">No warnings. Distances are measured between shaft centers: '+NG.gears.filter(function(o){return o.mesh}).map(function(o){return 'gear '+(o.par+1)+' to '+(o.i+1)+' '+fmt(NG.gears[o.par].geo.R+o.geo.R)+' '+u}).join(', ')+'.</li>';
  var l=NG.last;
  $('rat').textContent=NG.ratio?(NG.ratio>=1?(Math.round(NG.ratio*100)/100)+' : 1':'1 : '+(Math.round(100/NG.ratio)/100)):'-';
  $('orpm').textContent=(Math.round(Math.abs(l.rpm)*100)/100)+' rpm';
@@ -486,8 +491,12 @@ $('unit').addEventListener('change',function(){readInputs();unit=$('unit').value
 $('rst').addEventListener('click',function(){reset();showInputs();rowsUI();update()});
 $('gt').addEventListener('input',function(e){var t=e.target,i=+t.getAttribute('data-i'),k=t.getAttribute('data-k');if(!k)return;if(t.tagName==='SELECT')return;var v=parseFloat(t.value);if(!isFinite(v))return;G[i][k]=Math.round(v);update()});
 $('gt').addEventListener('change',function(e){var t=e.target,i=+t.getAttribute('data-i'),k=t.getAttribute('data-k');if(!k||t.tagName!=='SELECT')return;G[i][k]=+t.value;rowsUI();update()});
-$('gt').addEventListener('click',function(e){var b=e.target.closest('[data-rm]');if(!b)return;G.splice(+b.getAttribute('data-rm'),1);if(G.length&&G[0])G[0].link=0;rowsUI();update()});
-$('addG').addEventListener('click',function(){if(G.length>=8)return;var l=G[G.length-1];G.push({n:30,link:0,dir:l&&l.link===1?90:0,sp:0});rowsUI();update()});
+$('gt').addEventListener('click',function(e){var b=e.target.closest('[data-rm]');if(!b)return;var k=+b.getAttribute('data-rm'),rp=k>0?parOf(G[k],k):0;
+ G.forEach(function(g,i){if(i<=k)return;var p=parOf(g,i);g.par=p===k?rp:(p>k?p-1:p)});G.splice(k,1);if(G.length&&G[0])G[0].link=0;
+ Lk=Lk.filter(function(l){return l.a!==k&&l.b!==k}).map(function(l){return {a:l.a>k?l.a-1:l.a,b:l.b>k?l.b-1:l.b,w:l.w,st:l.st}});rowsUI();update()});
+$('addG').addEventListener('click',function(){if(G.length>=8)return;var ng={n:30,link:0,dir:0,sp:0,par:G.length-1},c=[0,90,270,180,45,315,135,225],k,pick=0;G.push(ng);
+ for(k=0;k<c.length;k++){ng.dir=c[k];NG=build();if(!NG.warns.some(function(t){return t.indexOf('overlap')>-1})){pick=c[k];break}}
+ ng.dir=pick;rowsUI();update()});
 $('lt').addEventListener('input',function(e){var t=e.target,j=+t.getAttribute('data-j');if(t.getAttribute('data-lk')!=='w')return;var v=parseFloat(t.value);if(isFinite(v)&&v>0){Lk[j].w=tou(v);update()}});
 $('lt').addEventListener('change',function(e){var t=e.target,j=+t.getAttribute('data-j'),k=t.getAttribute('data-lk');if(!k||k==='w')return;Lk[j][k]=+t.value;update()});
 $('lt').addEventListener('click',function(e){var bt=e.target.closest('[data-rl]');if(!bt)return;Lk.splice(+bt.getAttribute('data-rl'),1);linksUI();update()});
@@ -496,6 +505,32 @@ $('play').addEventListener('click',function(){SIM.run=!SIM.run;this.textContent=
 $('rev').addEventListener('click',function(){SIM.dir=-SIM.dir});
 $('rset').addEventListener('click',function(){SIM.t=0;pose()});
 $('pc').addEventListener('change',setPC);
+
+/* ---------- drag a meshed gear around, with a snap ---------- */
+function snapStep(){return $('snap').checked?15:0}
+function simPt(e){var el=$('sim'),m=el.getScreenCTM();if(!m||!VP)return null;var p=el.createSVGPoint();p.x=e.clientX;p.y=e.clientY;var q=p.matrixTransform(m.inverse());return {x:q.x+VP.x0-VP.mg,y:VP.y1+VP.mg-q.y}}
+$('sim').addEventListener('pointerdown',function(e){
+ var t=e.target.closest&&e.target.closest('g.drg');if(!t||e.button>0)return;
+ var i=+t.id.slice(1),o=NG.gears[i];if(!o||!o.mesh)return;
+ var x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
+ NG.gears.forEach(function(q){var r=q.geo.Ro;x0=Math.min(x0,q.pos.x-r);x1=Math.max(x1,q.pos.x+r);y0=Math.min(y0,q.pos.y-r);y1=Math.max(y1,q.pos.y+r)});
+ NG.links.forEach(function(l){[l.pa,l.pb].forEach(function(q){x0=Math.min(x0,q.x-l.w/2);x1=Math.max(x1,q.x+l.w/2);y0=Math.min(y0,q.y-l.w/2);y1=Math.max(y1,q.y+l.w/2)})});
+ $('sim').style.overflow='visible';
+ DRAG={i:i,vb:{x0:VP.x0,y1:VP.y1,W:VP.W,H:VP.H},id:e.pointerId};try{$('sim').setPointerCapture(e.pointerId)}catch(er){}
+ var p0=simPt(e);DRAG.off=p0?{x:p0.x-o.pos.x,y:p0.y-o.pos.y}:{x:0,y:0};
+ e.preventDefault();drawSim();
+});
+$('sim').addEventListener('pointermove',function(e){
+ if(!DRAG||e.pointerId!==DRAG.id)return;
+ var p=simPt(e);if(!p)return;p={x:p.x-DRAG.off.x,y:p.y-DRAG.off.y};var i=DRAG.i,g=G[i],o=NG.gears[i],best=-1,bd=1e9,j;
+ for(j=0;j<i;j++){var q=NG.gears[j],d=Math.hypot(p.x-q.pos.x,p.y-q.pos.y)-(q.geo.R+o.geo.R);if(Math.abs(d)<bd){bd=Math.abs(d);best=j}}
+ if(best<0)return;var q2=NG.gears[best],a=Math.atan2(p.y-q2.pos.y,p.x-q2.pos.x)*180/Math.PI,st=snapStep();
+ if(e.altKey)st=0;if(st)a=Math.round(a/st)*st;a=Math.round(a);a=((a%360)+360)%360;
+ if(g.par===best&&g.dir===a)return;g.par=best;g.dir=a;
+ update();rowsUI();$('gmsg').textContent='Gear '+(i+1)+' meshes with gear '+(best+1)+' at '+a+'°'+(st?' (snapped to '+st+'°)':'')+'.';
+});
+function endDrag(e){if(!DRAG||(e&&e.pointerId!==DRAG.id))return;DRAG=null;$('sim').style.overflow='';drawSim();rowsUI()}
+$('sim').addEventListener('pointerup',endDrag);$('sim').addEventListener('pointercancel',endDrag);
 /* ---------- export ---------- */
 function layoutFlat(){
  var gap=0.5,maxW=48,x=0,y=0,rh=0,items=[],ent=[];
@@ -556,7 +591,7 @@ function cutText(){
  NG.gears.forEach(function(g){o+='Gear '+(g.i+1)+': '+g.g.n+' teeth, pitch dia '+fmt(2*g.geo.R)+', outside dia '+fmt(2*g.geo.Ro)+', layer '+(g.lvl+1)+', '+g.lab+', '+(Math.round(g.rpm*100)/100)+' rpm at '+S.rpm+' rpm in\n'});
  NG.links.forEach(function(l){o+='Link '+(l.i+1)+': gear '+(l.a+1)+' to gear '+(l.b+1)+', '+fmt(l.d)+' '+u+' between pivots, '+fmt(l.w)+' '+u+' wide, '+(l.slot?'slotted':'plain')+'\n'});
  o+='\nOverall ratio '+(NG.ratio?(Math.round(NG.ratio*100)/100)+' : 1':'-')+'\n';
- var sp=[];NG.gears.forEach(function(g){if(g.mesh)sp.push('gear '+g.i+' to '+(g.i+1)+': '+fmt(NG.gears[g.i-1].geo.R+g.geo.R)+' '+u)});
+ var sp=[];NG.gears.forEach(function(g){if(g.mesh)sp.push('gear '+(g.par+1)+' to '+(g.i+1)+': '+fmt(NG.gears[g.par].geo.R+g.geo.R)+' '+u)});
  return o+'Shaft center distances: '+sp.join(', ')+'\n'+(NG.gears.some(function(g){return g.ring.length})?'Ring grooves are on layer POCKET_RING. Set the groove depth in your toolpath.\n':'');
 }
 var CRCT=null;
@@ -639,17 +674,17 @@ var MMC=(function(){
 
 var GK=['p','bl','bit','th','bore','hubw','rimw','spw'],GO=['pa','rpm'],GO2=['pa','rpm','sw'];
 MMC.bind('GEAR',function(){
- var sc=unit==='mm'?2540:1000,a=[2,unit==='mm'?1:0].concat(MMC.packObj(S,GK,DEF,sc),MMC.packObj(S,GO2,DEF,1000),[G.length]);
- G.forEach(function(g,i){a.push(g.n,i===0?0:g.link,Math.round(g.dir)%360,g.sp)});
+ var sc=unit==='mm'?2540:1000,a=[3,unit==='mm'?1:0].concat(MMC.packObj(S,GK,DEF,sc),MMC.packObj(S,GO2,DEF,1000),[G.length]);
+ G.forEach(function(g,i){a.push(g.n,i===0?0:g.link,Math.round(g.dir)%360,g.sp,i===0?0:parOf(g,i))});
  a.push(Lk.length);Lk.forEach(function(l){a.push(l.a,l.b,l.st,Math.round(l.w*sc))});
  return a;
 },function(rd){
- var ver=rd();if(ver!==1&&ver!==2)throw new Error('v');var mm=rd()===1,sc=mm?2540:1000;
- var o=MMC.unpackObj(rd,GK,DEF,sc),q=MMC.unpackObj(rd,ver===2?GO2:GO,DEF,1000);
+ var ver=rd();if(ver!==1&&ver!==2&&ver!==3)throw new Error('v');var mm=rd()===1,sc=mm?2540:1000;
+ var o=MMC.unpackObj(rd,GK,DEF,sc),q=MMC.unpackObj(rd,ver>=2?GO2:GO,DEF,1000);
  if(!(o.p>0&&o.th>0&&o.bit>0&&o.bore>0&&o.hubw>0&&o.rimw>0&&o.spw>0&&o.bl>=0&&q.pa>=14&&q.pa<=30&&q.rpm>=0&&q.sw>=0&&q.sw<=90))throw new Error('v');
  var n=rd();if(n<1||n>8)throw new Error('v');var ng=[],nl=[],i;
- for(i=0;i<n;i++){var t=rd(),lk=rd(),dr=rd(),sp=rd();if(t<6||t>300||lk>1||dr>359||!okSp(sp))throw new Error('v');ng.push({n:t,link:i===0?0:lk,dir:dr,sp:sp})}
- if(ver===2){var m=rd();if(m>8)throw new Error('v');for(i=0;i<m;i++){var a=rd(),b2=rd(),st=rd(),w=rd()/sc;if(a>=n||b2>=n||st>1||!(w>0))throw new Error('v');nl.push({a:a,b:b2,st:st,w:w})}}
+ for(i=0;i<n;i++){var t=rd(),lk=rd(),dr=rd(),sp=rd(),pr=ver>=3?rd():Math.max(0,i-1);if(t<6||t>300||lk>1||dr>359||!okSp(sp)||pr>Math.max(0,i-1))throw new Error('v');ng.push({n:t,link:i===0?0:lk,dir:dr,sp:sp,par:pr})}
+ if(ver>=2){var m=rd();if(m>8)throw new Error('v');for(i=0;i<m;i++){var a=rd(),b2=rd(),st=rd(),w=rd()/sc;if(a>=n||b2>=n||st>1||!(w>0))throw new Error('v');nl.push({a:a,b:b2,st:st,w:w})}}
  GK.forEach(function(k){S[k]=o[k]});GO2.forEach(function(k){S[k]=q[k]});G=ng;Lk=nl;
  unit=mm?'mm':'in';$('unit').value=unit;showInputs();rowsUI();update();
 });
@@ -657,5 +692,6 @@ window.__gr={S:S,G:function(){return G},build:function(){return NG},dxf:function
 showInputs();rowsUI();update();SIM.raf=requestAnimationFrame(tick);
 })();
 </script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "467f1c969f9f4221926b728ee063d70a"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
